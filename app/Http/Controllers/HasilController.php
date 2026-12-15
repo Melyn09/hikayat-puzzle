@@ -53,7 +53,7 @@ class HasilController extends Controller
 
     public function index(Request $r)
     {
-        $q = Hasil::query()->orderBy('kelas')->orderByRaw('CAST(absen AS UNSIGNED)');
+        $q = Hasil::query()->orderBy('kelas')->orderByRaw('CAST(absen AS INTEGER)');
         if ($r->filled('kelas')) {
             $q->where('kelas', $r->kelas);
         }
@@ -83,7 +83,7 @@ class HasilController extends Controller
 
     public function csv()
     {
-        $rows = Hasil::orderBy('kelas')->orderByRaw('CAST(absen AS UNSIGNED)')->get();
+        $rows = Hasil::orderBy('kelas')->orderByRaw('CAST(absen AS INTEGER)')->get();
         return response()->streamDownload(function () use ($rows) {
             $f = fopen('php://output', 'w');
             fwrite($f, "\xEF\xBB\xBF");
